@@ -27,8 +27,9 @@ export function AdminSettingsProfileTab({
         <TabsIndicator />
       </TabsList>
 
-      <TabsPanel value="user">
+      <TabsPanel value="user" className="space-y-8">
         <SettingsProfileTab member={member} />
+        <MyPhoneCard />
       </TabsPanel>
       <TabsPanel value="bank">
         <AdminBankAccountForm member={member} />
