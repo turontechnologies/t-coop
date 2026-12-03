@@ -100,6 +100,17 @@ export const cooperativeService = {
     return data;
   },
 
+  async updateIdentity(
+    coopId: string,
+    values: { shortCode: string; brandColor: string },
+  ): Promise<CooperativeBranding> {
+    const { data } = await apiClient.put<CooperativeBranding>(
+      `/cooperatives/${coopId}/branding`,
+      values,
+    );
+    return data;
+  },
+
   async uploadLogo(coopId: string, file: File): Promise<string> {
     const formData = new FormData();
     formData.append("file", file);

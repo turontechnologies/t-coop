@@ -48,6 +48,17 @@ export function DashboardShell({
     return () => root.removeAttribute("data-console");
   }, [isConsole]);
 
+  // The co-op's own colour, also on <html> so dialogs and menus get it. The backend only accepts
+  // colours white writing is readable on.
+  const brandColor = isConsole ? null : branding?.brandColor;
+  useEffect(() => {
+    if (!brandColor) return;
+    const names = ["--primary", "--sidebar"];
+    const { style } = document.documentElement;
+    names.forEach((name) => style.setProperty(name, brandColor));
+    return () => names.forEach((name) => style.removeProperty(name));
+  }, [brandColor]);
+
   const handleLogout = () => {
     setMobileOpen(false);
     setSigningOut(true);

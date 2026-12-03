@@ -10,6 +10,7 @@ import {
 import { CooperativeDetailsForm } from "@/components/features/admin-settings/cooperative-details-form";
 import { CoopBankAccountForm } from "@/components/features/admin-settings/coop-bank-account-form";
 import { CoopCurrencyForm } from "@/components/features/admin-settings/coop-currency-form";
+import { CoopIdentityForm } from "@/components/features/admin-settings/coop-identity-form";
 import { DefaultPasswordForm } from "@/components/features/admin-settings/default-password-form";
 import { RegistrationSettingsForm } from "@/components/features/admin-settings/registration-settings-form";
 import { TransferAdminForm } from "@/components/features/admin-settings/transfer-admin-form";
@@ -28,6 +29,7 @@ export function AdminCooperativeSettingsTab() {
       <TabsPanel value="coop" className="space-y-6">
         <CoopCurrencyForm />
         <CooperativeDetailsForm />
+        <CoopIdentityForm />
         <DefaultPasswordForm />
       </TabsPanel>
       <TabsPanel value="joining">

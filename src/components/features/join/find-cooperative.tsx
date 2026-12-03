@@ -41,7 +41,7 @@ export function FindCooperative() {
         <Input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Type the co-operative's name or ID"
+          placeholder="Type the co-operative's name, short code or ID"
           className="h-12 rounded-xl pl-10 text-base"
           aria-label="Search for a co-operative"
           autoFocus

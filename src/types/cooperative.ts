@@ -60,4 +60,8 @@ export interface CooperativeBranding {
   currency: string;
   /** What the co-op calls the alternative ID, e.g. "Staff No.". */
   alternativeIdLabel?: string;
+  /** The co-op's own short code, or null when it hasn't chosen one. */
+  shortCode?: string | null;
+  /** "#rrggbb", or null for the T-Coop green. */
+  brandColor?: string | null;
 }
