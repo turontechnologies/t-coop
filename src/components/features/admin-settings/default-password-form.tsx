@@ -92,8 +92,9 @@ export function DefaultPasswordForm({
             </p>
             <p className="text-sm text-muted-foreground">
               Every member you add starts with this password. It is sent to them
-              in their welcome email, and they can change it after they log in.
-              Members you already added keep their own password.
+              in their welcome email, and they must choose their own the first
+              time they log in. Members you already added keep their own
+              password.
             </p>
           </div>
         </div>

@@ -27,6 +27,8 @@ export interface AuthenticatedMember {
   /** Only ever set for role "support" (platform staff) — the modules their assigned
    * PlatformRole grants access to. Null for every other role. */
   permissionModules?: string[] | null;
+  /** True until they replace a password they were given with their own. */
+  mustChangePassword?: boolean;
 }
 
 export interface LoginResponse {

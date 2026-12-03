@@ -10,6 +10,7 @@ import { getNavItems, isPathPermitted } from "@/config/dashboard-nav";
 import { useCooperativeBranding } from "@/hooks/use-cooperative";
 import { useMinimumDuration } from "@/hooks/use-minimum-duration";
 import { hasAppIntroShown } from "@/lib/app-intro";
+import { ChoosePassword } from "@/components/features/auth/choose-password";
 import { authService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -155,6 +156,18 @@ export default function DashboardRouteLayout({
       <div className="flex min-h-dvh items-center justify-center bg-background">
         <AnimatedLogo />
       </div>
+    );
+  }
+
+  if (member.mustChangePassword) {
+    return (
+      <ChoosePassword
+        onLogout={() => {
+          void authService.logout();
+          useAuthStore.getState().logout();
+          router.replace("/login");
+        }}
+      />
     );
   }
 
