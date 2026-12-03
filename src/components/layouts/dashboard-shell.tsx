@@ -10,6 +10,7 @@ import { DashboardSidebar } from "@/components/layouts/dashboard-sidebar";
 import { DashboardTopbar } from "@/components/layouts/dashboard-topbar";
 import { RouteTransition } from "@/components/brand/route-transition";
 import { getRoleLabel } from "@/config/dashboard-nav";
+import { useBrandColor } from "@/hooks/use-brand-color";
 import { useCooperativeBranding } from "@/hooks/use-cooperative";
 import { formatDateLong } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -48,16 +49,7 @@ export function DashboardShell({
     return () => root.removeAttribute("data-console");
   }, [isConsole]);
 
-  // The co-op's own colour, also on <html> so dialogs and menus get it. The backend only accepts
-  // colours white writing is readable on.
-  const brandColor = isConsole ? null : branding?.brandColor;
-  useEffect(() => {
-    if (!brandColor) return;
-    const names = ["--primary", "--sidebar"];
-    const { style } = document.documentElement;
-    names.forEach((name) => style.setProperty(name, brandColor));
-    return () => names.forEach((name) => style.removeProperty(name));
-  }, [brandColor]);
+  useBrandColor(isConsole ? null : branding?.brandColor);
 
   const handleLogout = () => {
     setMobileOpen(false);
@@ -72,7 +64,10 @@ export function DashboardShell({
           void authService.logout();
           logout();
           queryClient.clear();
-          router.push("/login");
+          // Back to the co-op's own login page when it has one.
+          router.push(
+            branding?.shortCode ? `/c/${branding.shortCode}` : "/login",
+          );
         }}
       />
     );

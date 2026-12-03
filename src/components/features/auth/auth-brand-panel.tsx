@@ -24,7 +24,7 @@ const HIGHLIGHTS = [
 
 export function AuthBrandPanel() {
   return (
-    <div className="relative hidden h-full flex-col justify-between overflow-hidden bg-[linear-gradient(160deg,#00654A_0%,#00543D_45%,#003224_100%)] px-12 py-12 text-white lg:flex">
+    <div className="relative hidden h-full flex-col justify-between overflow-hidden [background:var(--coop-brand,linear-gradient(160deg,#00654A_0%,#00543D_45%,#003224_100%))] px-12 py-12 text-white lg:flex">
       <BackgroundDecoration />
 
       <motion.div

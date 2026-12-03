@@ -108,6 +108,7 @@ export function CoopIdentityForm() {
                   `No other co-operative can use the same one. Your ID, ${coopId}, also works.`}
               </p>
             </div>
+            {savedCode ? <CoopLink code={savedCode} /> : null}
             <div className="space-y-2">
               <Label htmlFor={colorId}>Colour</Label>
               <div className="flex flex-wrap items-center gap-2">
@@ -165,5 +166,32 @@ export function CoopIdentityForm() {
         )}
       </CardContent>
     </Card>
+  );
+}
+
+/** The co-op's own login page, to share with its members. */
+function CoopLink({ code }: { code: string }) {
+  const link = `${window.location.origin}/c/${code}`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.success("Link copied");
+    } catch {
+      toast.error("Couldn't copy it. Please select the link and copy it.");
+    }
+  };
+  return (
+    <div className="space-y-2 rounded-xl bg-muted/60 p-4 sm:max-w-md">
+      <p className="text-sm font-medium text-foreground">
+        Your co-operative&apos;s own login link
+      </p>
+      <p className="text-sm break-all text-muted-foreground">{link}</p>
+      <Button variant="outline" size="sm" onClick={() => void copy()}>
+        Copy link
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        If you change the short code, the old link stops working.
+      </p>
+    </div>
   );
 }

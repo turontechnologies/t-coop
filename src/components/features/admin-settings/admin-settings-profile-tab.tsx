@@ -8,6 +8,7 @@ import {
   TabsTab,
 } from "@/components/ui/tabs";
 import { AdminBankAccountForm } from "@/components/features/admin-settings/admin-bank-account-form";
+import { MyPhoneCard } from "@/components/features/settings/my-phone-card";
 import { SettingsProfileTab } from "@/components/features/settings/settings-profile-tab";
 import type { AuthenticatedMember } from "@/types/auth";
 

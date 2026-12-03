@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
+import { MyPhoneCard } from "@/components/features/settings/my-phone-card";
 import { useChangePassword } from "@/hooks/use-change-password";
 import type { AuthenticatedMember } from "@/types/auth";
 
@@ -85,69 +86,76 @@ export function MemberSettingsTab({ member }: MemberSettingsTabProps) {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="max-w-sm space-y-4">
-      <div className="space-y-1">
-        <p className="text-sm font-medium text-foreground">Password</p>
-        <p className="text-xs text-muted-foreground">
-          Update the password you use to sign in
-        </p>
-      </div>
+    <div className="space-y-8">
+      <MyPhoneCard />
+      <form onSubmit={onSubmit} noValidate className="max-w-sm space-y-4">
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-foreground">Password</p>
+          <p className="text-xs text-muted-foreground">
+            Update the password you use to sign in
+          </p>
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor={currentPasswordId}>Current Password</Label>
-        <PasswordInput
-          id={currentPasswordId}
-          placeholder="Enter current password"
-          value={fields.currentPassword}
-          onChange={(event) => setField("currentPassword", event.target.value)}
-          disabled={changePassword.isPending}
-          aria-invalid={!!errors.currentPassword}
-          className="h-11"
-        />
-        <FieldError message={errors.currentPassword} />
-      </div>
+        <div className="space-y-2">
+          <Label htmlFor={currentPasswordId}>Current Password</Label>
+          <PasswordInput
+            id={currentPasswordId}
+            placeholder="Enter current password"
+            value={fields.currentPassword}
+            onChange={(event) =>
+              setField("currentPassword", event.target.value)
+            }
+            disabled={changePassword.isPending}
+            aria-invalid={!!errors.currentPassword}
+            className="h-11"
+          />
+          <FieldError message={errors.currentPassword} />
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor={newPasswordId}>New Password</Label>
-        <PasswordInput
-          id={newPasswordId}
-          placeholder="Enter new password"
-          value={fields.newPassword}
-          onChange={(event) => setField("newPassword", event.target.value)}
-          disabled={changePassword.isPending}
-          aria-invalid={!!errors.newPassword}
-          className="h-11"
-        />
-        <FieldError message={errors.newPassword} />
-      </div>
+        <div className="space-y-2">
+          <Label htmlFor={newPasswordId}>New Password</Label>
+          <PasswordInput
+            id={newPasswordId}
+            placeholder="Enter new password"
+            value={fields.newPassword}
+            onChange={(event) => setField("newPassword", event.target.value)}
+            disabled={changePassword.isPending}
+            aria-invalid={!!errors.newPassword}
+            className="h-11"
+          />
+          <FieldError message={errors.newPassword} />
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor={confirmPasswordId}>Confirm New Password</Label>
-        <PasswordInput
-          id={confirmPasswordId}
-          placeholder="Re-enter new password"
-          value={fields.confirmPassword}
-          onChange={(event) => setField("confirmPassword", event.target.value)}
-          disabled={changePassword.isPending}
-          aria-invalid={!!errors.confirmPassword}
-          className="h-11"
-        />
-        <FieldError message={errors.confirmPassword} />
-      </div>
+        <div className="space-y-2">
+          <Label htmlFor={confirmPasswordId}>Confirm New Password</Label>
+          <PasswordInput
+            id={confirmPasswordId}
+            placeholder="Re-enter new password"
+            value={fields.confirmPassword}
+            onChange={(event) =>
+              setField("confirmPassword", event.target.value)
+            }
+            disabled={changePassword.isPending}
+            aria-invalid={!!errors.confirmPassword}
+            className="h-11"
+          />
+          <FieldError message={errors.confirmPassword} />
+        </div>
 
-      <div className="flex justify-end">
-        <Button type="submit" disabled={changePassword.isPending}>
-          {changePassword.isPending ? (
-            <>
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Saving…
-            </>
-          ) : (
-            "Update Password"
-          )}
-        </Button>
-      </div>
-    </form>
+        <div className="flex justify-end">
+          <Button type="submit" disabled={changePassword.isPending}>
+            {changePassword.isPending ? (
+              <>
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                Saving…
+              </>
+            ) : (
+              "Update Password"
+            )}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }
 

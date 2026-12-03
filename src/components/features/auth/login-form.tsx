@@ -15,17 +15,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RouteTransition } from "@/components/brand/route-transition";
+import { LoginCodeStep } from "@/components/features/auth/login-code-step";
 import { useLogin } from "@/hooks/use-login";
 import { useAuthStore } from "@/store/auth.store";
 import { usePasswordResetStore } from "@/store/password-reset.store";
 import { markAppIntroShown } from "@/lib/app-intro";
 import { fieldVariants } from "@/lib/animations";
+import { rememberComputer, rememberedKey } from "@/lib/trusted-computer";
+import type { LoginCodeRequired, LoginResponse } from "@/types/auth";
 import {
   loginSchema,
   type LoginFormValues,
 } from "@/lib/validations/auth.schema";
 
-export function LoginForm() {
+/** `cooperativeId`: on a co-op's own page, where only its people can log in. */
+export function LoginForm({ cooperativeId }: { cooperativeId?: string }) {
+  const [challenge, setChallenge] = useState<LoginCodeRequired | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [signedInName, setSignedInName] = useState<string | null>(null);
   const membershipIdInputId = useId();
@@ -45,19 +50,38 @@ export function LoginForm() {
     register,
     handleSubmit,
     control,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { membershipId: "", password: "", keepLoggedIn: false },
   });
 
-  const onSubmit = handleSubmit(async (values) => {
+  const finish = (response: LoginResponse) => {
+    const { membershipId, keepLoggedIn } = getValues();
+    if (response.deviceToken) {
+      rememberComputer(membershipId, response.deviceToken);
+    }
+    queryClient.clear();
+    setSession(response.member, response.token, keepLoggedIn);
+    setSignedInName(response.member.name);
+  };
+
+  const signIn = async () => {
+    const values = getValues();
+    const response = await login.mutateAsync({
+      ...values,
+      deviceToken: rememberedKey(values.membershipId),
+      cooperativeId,
+    });
+    if ("codeRequired" in response) setChallenge(response);
+    else finish(response);
+  };
+
+  const onSubmit = handleSubmit(async () => {
     login.reset();
     try {
-      const response = await login.mutateAsync(values);
-      queryClient.clear();
-      setSession(response.member, response.token, values.keepLoggedIn);
-      setSignedInName(response.member.name);
+      await signIn();
     } catch (error) {
       toast.error("Sign in failed", {
         description:
@@ -76,6 +100,17 @@ export function LoginForm() {
           markAppIntroShown();
           router.push("/dashboard");
         }}
+      />
+    );
+  }
+
+  if (challenge) {
+    return (
+      <LoginCodeStep
+        challenge={challenge}
+        onResend={signIn}
+        onVerified={finish}
+        onBack={() => setChallenge(null)}
       />
     );
   }
@@ -212,10 +247,14 @@ export function LoginForm() {
         <p className="mt-5 text-center text-sm text-muted-foreground">
           Not a member yet?{" "}
           <Link
-            href="/join"
+            href={
+              cooperativeId
+                ? `/join/${encodeURIComponent(cooperativeId)}`
+                : "/join"
+            }
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
-            Apply to join a co-operative
+            {cooperativeId ? "Apply to join" : "Apply to join a co-operative"}
           </Link>
         </p>
       </motion.div>

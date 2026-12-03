@@ -1,21 +1,46 @@
 import { apiClient } from "@/lib/axios";
 import type {
   AuthenticatedMember,
+  CoopIdentity,
+  LoginCodeRequired,
   LoginRequest,
   LoginResponse,
   PasswordResetRequest,
   PasswordResetResponse,
   ResetPasswordRequest,
   ResetPasswordResponse,
+  VerifyLoginCodeRequest,
   VerifyOtpRequest,
   VerifyOtpResponse,
 } from "@/types/auth";
 
 export const authService = {
-  async login(payload: LoginRequest): Promise<LoginResponse> {
-    const { data } = await apiClient.post<LoginResponse>(
+  /** Logs in, or says a code was emailed. Sending that email can take a while. */
+  async login(
+    payload: LoginRequest,
+  ): Promise<LoginResponse | LoginCodeRequired> {
+    const { data } = await apiClient.post<LoginResponse | LoginCodeRequired>(
       "/auth/login",
       payload,
+      { timeout: 40_000 },
+    );
+    return data;
+  },
+
+  async verifyLoginCode(
+    payload: VerifyLoginCodeRequest,
+  ): Promise<LoginResponse> {
+    const { data } = await apiClient.post<LoginResponse>(
+      "/auth/login/verify",
+      payload,
+    );
+    return data;
+  },
+
+  /** By its exact short code or ID; no login needed. */
+  async findCooperative(code: string): Promise<CoopIdentity> {
+    const { data } = await apiClient.get<CoopIdentity>(
+      `/auth/cooperatives/${encodeURIComponent(code)}`,
     );
     return data;
   },

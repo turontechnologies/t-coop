@@ -2,6 +2,10 @@ export interface LoginRequest {
   membershipId: string;
   password: string;
   keepLoggedIn: boolean;
+  /** From a remembered computer, to skip the email code. */
+  deviceToken?: string;
+  /** Sent from a co-op's own login page, so only its people get in there. */
+  cooperativeId?: string;
 }
 
 export type UserRole = "super_admin" | "admin" | "member" | "support";
@@ -28,6 +32,31 @@ export interface AuthenticatedMember {
 export interface LoginResponse {
   member: AuthenticatedMember;
   token: string;
+  /** Set when the person asked this computer to be remembered. */
+  deviceToken?: string | null;
+}
+
+/** The password was right; a code was emailed and is needed to finish. */
+export interface LoginCodeRequired {
+  codeRequired: true;
+  challengeId: string;
+  /** Partly hidden, e.g. "a***@gmail.com". */
+  email: string;
+}
+
+export interface VerifyLoginCodeRequest {
+  challengeId: string;
+  code: string;
+  rememberDevice: boolean;
+}
+
+/** What anyone may see of a co-op before logging in. */
+export interface CoopIdentity {
+  id: string;
+  name: string;
+  logoUrl: string | null;
+  shortCode: string | null;
+  brandColor: string | null;
 }
 
 export interface PasswordResetRequest {
