@@ -1,4 +1,5 @@
 import axios from "axios";
+import { loginPage } from "@/lib/login-page";
 import { useAuthStore } from "@/store/auth.store";
 
 export const apiClient = axios.create({
@@ -54,7 +55,7 @@ apiClient.interceptors.response.use(
       if (!redirectingToLogin) {
         redirectingToLogin = true;
         useAuthStore.getState().logout();
-        window.location.href = "/login";
+        window.location.href = loginPage();
       }
       return Promise.reject(
         new Error("Your session has expired. Please sign in again."),

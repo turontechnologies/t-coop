@@ -13,6 +13,11 @@ import { getRoleLabel } from "@/config/dashboard-nav";
 import { useBrandColor } from "@/hooks/use-brand-color";
 import { useCooperativeBranding } from "@/hooks/use-cooperative";
 import { formatDateLong } from "@/lib/format";
+import {
+  forgetCoopLoginPage,
+  loginPage,
+  rememberCoopLoginPage,
+} from "@/lib/login-page";
 import { cn } from "@/lib/utils";
 import { authService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/auth.store";
@@ -51,6 +56,13 @@ export function DashboardShell({
 
   useBrandColor(isConsole ? null : branding?.brandColor);
 
+  // Remember where this person logs in, so logging out (or a session ending) goes back there.
+  const coopLinkCode = branding?.shortCode || member.cooperativeId;
+  useEffect(() => {
+    if (!showCoopBranding) forgetCoopLoginPage();
+    else if (coopLinkCode) rememberCoopLoginPage(coopLinkCode);
+  }, [showCoopBranding, coopLinkCode]);
+
   const handleLogout = () => {
     setMobileOpen(false);
     setSigningOut(true);
@@ -64,10 +76,8 @@ export function DashboardShell({
           void authService.logout();
           logout();
           queryClient.clear();
-          // Back to the co-op's own login page when it has one.
-          router.push(
-            branding?.shortCode ? `/c/${branding.shortCode}` : "/login",
-          );
+          // Back to the co-op's own login page; the main one for platform staff.
+          router.push(loginPage());
         }}
       />
     );

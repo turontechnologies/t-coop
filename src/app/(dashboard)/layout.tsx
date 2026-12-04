@@ -11,6 +11,7 @@ import { useCooperativeBranding } from "@/hooks/use-cooperative";
 import { useMinimumDuration } from "@/hooks/use-minimum-duration";
 import { hasAppIntroShown } from "@/lib/app-intro";
 import { ChoosePassword } from "@/components/features/auth/choose-password";
+import { loginPage } from "@/lib/login-page";
 import { authService } from "@/services/auth.service";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -90,7 +91,7 @@ export default function DashboardRouteLayout({
 
   useEffect(() => {
     if (hasHydrated && !member) {
-      router.replace("/login");
+      router.replace(loginPage());
     }
   }, [hasHydrated, member, router]);
 
@@ -165,7 +166,7 @@ export default function DashboardRouteLayout({
         onLogout={() => {
           void authService.logout();
           useAuthStore.getState().logout();
-          router.replace("/login");
+          router.replace(loginPage());
         }}
       />
     );

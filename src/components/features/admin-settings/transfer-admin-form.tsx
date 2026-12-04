@@ -26,6 +26,7 @@ import {
   type TransferAdminFormValues,
 } from "@/lib/validations/coop.schema";
 import { useAuthStore } from "@/store/auth.store";
+import { loginPage } from "@/lib/login-page";
 
 /** Hands the co-op's admin identity over to a new person — e.g. after an election, when the
  * co-op's leadership changes. The outgoing admin doesn't lose access to the platform; they
@@ -72,7 +73,7 @@ export function TransferAdminForm() {
       });
       reset();
       logout();
-      router.push("/login");
+      router.push(loginPage());
     } catch (error) {
       toast.error("Couldn't transfer the admin role", {
         description:

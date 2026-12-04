@@ -15,6 +15,7 @@ import { RouteTransition } from "@/components/brand/route-transition";
 import { useResetPassword } from "@/hooks/use-reset-password";
 import { usePasswordResetStore } from "@/store/password-reset.store";
 import { fieldVariants } from "@/lib/animations";
+import { loginPage } from "@/lib/login-page";
 import {
   createNewPasswordSchema,
   type CreateNewPasswordFormValues,
@@ -74,7 +75,7 @@ export function CreateNewPasswordForm() {
         messages={["Updating your password", "Taking you back to login"]}
         onComplete={() => {
           clearResetSession();
-          router.push("/login");
+          router.push(loginPage());
         }}
       />
     );
