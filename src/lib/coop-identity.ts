@@ -18,6 +18,17 @@ export function shortCodeProblem(code: string): string | null {
     : "Use 3 to 30 letters, numbers or single dashes, starting and ending with a letter or number";
 }
 
+/** The co-op's login link: by short code when it has one, or else by its ID. */
+export function coopLoginLink(coop: { id: string; shortCode?: string | null }) {
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  return `${origin}/c/${coop.shortCode || coop.id}`;
+}
+
+/** The start of every login link, e.g. "https://site.com/c/". */
+export function coopLinkStart() {
+  return `${typeof window === "undefined" ? "" : window.location.origin}/c/`;
+}
+
 export function brandColorProblem(color: string): string | null {
   if (!/^#[0-9a-f]{6}$/.test(color)) return "Type a colour like #1d4ed8";
   const channel = (at: number) => {

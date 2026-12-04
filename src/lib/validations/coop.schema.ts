@@ -25,6 +25,8 @@ export const addCooperativeSchema = z.object({
   state: z.string().trim().min(1, "Select a state"),
   city: z.string().trim().min(1, "Select a city"),
   currency: z.string().trim().min(1, "Select a currency"),
+  /** The end of the co-op's login link. Empty lets the server make one from the name. */
+  shortCode: z.string().trim().optional(),
 });
 
 export type AddCooperativeFormValues = z.infer<typeof addCooperativeSchema>;

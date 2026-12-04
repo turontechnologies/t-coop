@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CoopHeaderCard } from "@/components/features/coop/coop-header-card";
+import { CoopLoginLinkCard } from "@/components/features/coop/coop-login-link";
 import { CoopLoansSummaryTable } from "@/components/features/coop/coop-loans-summary-table";
 import { CoopMembersTable } from "@/components/features/coop/coop-members-table";
 import { CoopSavingsSummaryTable } from "@/components/features/coop/coop-savings-summary-table";
@@ -98,6 +99,7 @@ export default function CooperativeDetailsPage({
         </Button>
 
         <CoopHeaderCard coop={coop} />
+        <CoopLoginLinkCard coop={coop} />
 
         <Tabs defaultValue={initialTab}>
           <TabsList>

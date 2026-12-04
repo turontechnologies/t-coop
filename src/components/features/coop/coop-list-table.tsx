@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/mobile-record-card";
 import { TablePagination } from "@/components/ui/table-pagination";
 import { CoopCurrencyDisplay } from "@/components/features/coop/coop-currency-display";
+import { CopyCoopLinkButton } from "@/components/features/coop/coop-login-link";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { CooperativeSummary } from "@/types/cooperative";
@@ -79,6 +80,9 @@ export function CoopListTable({ cooperatives }: CoopListTableProps) {
                 Co-operative Name
               </th>
               <th className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Login link
+              </th>
+              <th className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 No of members
               </th>
               <th className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -105,7 +109,7 @@ export function CoopListTable({ cooperatives }: CoopListTableProps) {
             {pageRows.length === 0 ? (
               <tr>
                 <td
-                  colSpan={9}
+                  colSpan={10}
                   className="px-4 py-8 text-center text-muted-foreground"
                 >
                   No co-operatives match your search.
@@ -122,6 +126,12 @@ export function CoopListTable({ cooperatives }: CoopListTableProps) {
                     {coop.id}
                   </td>
                   <td className="px-4 py-3 text-foreground">{coop.name}</td>
+                  <td className="px-4 py-2">
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      /c/{coop.shortCode || coop.id}
+                      <CopyCoopLinkButton coop={coop} />
+                    </span>
+                  </td>
                   <td className="px-4 py-3 text-muted-foreground">
                     {coop.memberCount.toLocaleString()}
                   </td>
@@ -190,6 +200,15 @@ export function CoopListTable({ cooperatives }: CoopListTableProps) {
             }
             fields={[
               { label: "Co-op ID", value: coop.id },
+              {
+                label: "Login link",
+                value: (
+                  <span className="flex items-center gap-1">
+                    /c/{coop.shortCode || coop.id}
+                    <CopyCoopLinkButton coop={coop} />
+                  </span>
+                ),
+              },
               {
                 label: "No of members",
                 value: coop.memberCount.toLocaleString(),

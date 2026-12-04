@@ -44,6 +44,10 @@ export interface CooperativeSummary {
   memberGuarantorsFromOutside?: number;
   /** What the co-op calls the alternative ID. */
   alternativeIdLabel?: string;
+  /** The end of the co-op's login link (/c/<shortCode>); null means the link uses the ID. */
+  shortCode?: string | null;
+  /** "#rrggbb", or null for the T-Coop green. */
+  brandColor?: string | null;
   memberCount: number;
   savingsTypeCount: number;
   loanTypeCount: number;

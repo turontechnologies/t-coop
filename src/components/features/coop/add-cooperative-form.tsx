@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CurrencyCombobox } from "@/components/features/admin-settings/currency-combobox";
 import { LocationFields } from "@/components/features/shared/location-fields";
+import { ShortCodeField } from "@/components/features/coop/short-code-field";
 import { useCreateCooperative } from "@/hooks/use-create-cooperative";
 import { useNextCoopId } from "@/hooks/use-next-id";
 import { cooperativeService } from "@/services/cooperative.service";
@@ -70,6 +71,7 @@ export function AddCooperativeForm() {
     watch,
     setValue,
     setError,
+    clearErrors,
     formState: { errors },
   } = useForm<AddCooperativeFormValues>({
     resolver: zodResolver(addCooperativeSchema),
@@ -86,6 +88,7 @@ export function AddCooperativeForm() {
       state: "",
       city: "",
       currency: "NGN",
+      shortCode: "",
     },
   });
 
@@ -105,9 +108,10 @@ export function AddCooperativeForm() {
         contactPhone: values.contactPhone.trim(),
         address: values.address.trim(),
         state: values.state.trim(),
+        shortCode: values.shortCode?.trim() ?? "",
       });
       toast.success("Co-operative created", {
-        description: `${coop.name} can now sign in with ID "${coop.id}" and the default password — details were emailed to ${coop.contactEmail}.`,
+        description: `${coop.name} can now sign in with ID "${coop.id}" and the default password. The details were emailed to ${coop.contactEmail}.`,
       });
 
       // Best-effort — the co-op already exists at this point regardless of whether this
@@ -124,6 +128,10 @@ export function AddCooperativeForm() {
 
       router.push(`/co-operatives/${coop.id}`);
     } catch (error) {
+      if (error instanceof Error && /short code/i.test(error.message)) {
+        setError("shortCode", { message: error.message });
+        return;
+      }
       if (error instanceof Error && /co-op id/i.test(error.message)) {
         setError("coopId", { message: error.message });
         return;
@@ -236,6 +244,22 @@ export function AddCooperativeForm() {
             />
             <FieldError message={errors.coopName?.message} />
           </div>
+          <Controller
+            control={control}
+            name="shortCode"
+            render={({ field }) => (
+              <ShortCodeField
+                name={watch("coopName")}
+                value={field.value ?? ""}
+                onChange={(code) => {
+                  field.onChange(code);
+                  clearErrors("shortCode");
+                }}
+                disabled={busy}
+                serverError={errors.shortCode?.message}
+              />
+            )}
+          />
           <div className="space-y-2">
             <Label htmlFor={adminFirstNameId}>Admin First Name</Label>
             <Input

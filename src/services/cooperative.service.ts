@@ -111,6 +111,22 @@ export const cooperativeService = {
     return data;
   },
 
+  /**
+   * With a code: whether it's allowed and free (problem is null when it is). With only a name:
+   * a free code made from the name.
+   */
+  async checkShortCode(params: {
+    code?: string;
+    name?: string;
+    cooperativeId?: string;
+  }): Promise<{ code: string | null; problem: string | null }> {
+    const { data } = await apiClient.get<{
+      code: string | null;
+      problem: string | null;
+    }>("/short-codes/check", { params });
+    return data;
+  },
+
   async uploadLogo(coopId: string, file: File): Promise<string> {
     const formData = new FormData();
     formData.append("file", file);
