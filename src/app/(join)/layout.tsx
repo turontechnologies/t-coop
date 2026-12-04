@@ -28,7 +28,7 @@ export default function JoinLayout({ children }: { children: ReactNode }) {
           </Link>
           <Link
             href="/login"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:underline dark:text-emerald-300"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:underline dark:text-primary-soft"
           >
             Log in
           </Link>

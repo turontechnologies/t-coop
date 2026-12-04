@@ -115,12 +115,12 @@ export function JoinIntro({ coopId }: { coopId: string }) {
             className="size-16 shrink-0 rounded-2xl bg-muted object-cover"
           />
         ) : (
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:text-emerald-300">
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:text-primary-soft">
             <Building2 className="size-7" aria-hidden="true" />
           </span>
         )}
         <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-primary uppercase dark:text-emerald-300">
+          <p className="text-xs font-semibold tracking-wide text-primary uppercase dark:text-primary-soft">
             Apply to join
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -146,7 +146,7 @@ export function JoinIntro({ coopId }: { coopId: string }) {
         <ol className="mt-4 grid gap-3 sm:grid-cols-5">
           {STEPS.map((step, index) => (
             <li key={step.title} className="flex gap-3 sm:flex-col sm:gap-2">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
                 <step.icon className="size-4" aria-hidden="true" />
               </span>
               <div>
@@ -164,7 +164,7 @@ export function JoinIntro({ coopId }: { coopId: string }) {
         <section className="space-y-4 rounded-3xl bg-card p-5 shadow-card ring-1 ring-border/70 sm:p-6">
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
             <FileText
-              className="size-4 text-primary dark:text-emerald-300"
+              className="size-4 text-primary dark:text-primary-soft"
               aria-hidden="true"
             />
             What you need to have ready
@@ -173,7 +173,7 @@ export function JoinIntro({ coopId }: { coopId: string }) {
             {coop.requirements.map((item) => (
               <li key={item} className="flex gap-2.5 text-sm text-foreground">
                 <CheckCircle2
-                  className="mt-0.5 size-4 shrink-0 text-primary dark:text-emerald-300"
+                  className="mt-0.5 size-4 shrink-0 text-primary dark:text-primary-soft"
                   aria-hidden="true"
                 />
                 {item}
@@ -204,7 +204,7 @@ export function JoinIntro({ coopId }: { coopId: string }) {
         <section className="space-y-4 rounded-3xl bg-card p-5 shadow-card ring-1 ring-border/70 sm:p-6">
           <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
             <CreditCard
-              className="size-4 text-primary dark:text-emerald-300"
+              className="size-4 text-primary dark:text-primary-soft"
               aria-hidden="true"
             />
             Joining fee
@@ -253,7 +253,7 @@ export function JoinIntro({ coopId }: { coopId: string }) {
       <section className="rounded-3xl bg-card p-5 shadow-card ring-1 ring-border/70 sm:p-6">
         <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
           <ScrollText
-            className="size-4 text-primary dark:text-emerald-300"
+            className="size-4 text-primary dark:text-primary-soft"
             aria-hidden="true"
           />
           Rules of {coop.name}

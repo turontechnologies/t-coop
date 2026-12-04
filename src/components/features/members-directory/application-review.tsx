@@ -45,7 +45,7 @@ import { useAuthStore } from "@/store/auth.store";
 const GUARANTOR_LOOK = {
   Confirmed: {
     text: "Said yes",
-    tone: "text-primary dark:text-emerald-300",
+    tone: "text-primary dark:text-primary-soft",
     icon: CheckCircle2,
   },
   Declined: { text: "Said no", tone: "text-destructive", icon: XCircle },
@@ -420,7 +420,7 @@ function StatusLine({ data }: { data: ApplicationDetail }) {
   const app = data.application;
   if (app.status === "Approved") {
     return (
-      <p className="flex flex-wrap items-center gap-1.5 pt-1 text-sm text-primary dark:text-emerald-300">
+      <p className="flex flex-wrap items-center gap-1.5 pt-1 text-sm text-primary dark:text-primary-soft">
         <CheckCircle2 className="size-4" aria-hidden="true" />
         Approved{data.decidedBy ? ` by ${data.decidedBy}` : ""}
         {data.decidedAt

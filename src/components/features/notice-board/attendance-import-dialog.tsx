@@ -244,12 +244,12 @@ export function AttendanceImportDialog({
                   event.target.value = "";
                 }}
               />
-              <span className="flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-emerald-300">
+              <span className="flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-primary-soft">
                 <Upload className="size-5" aria-hidden="true" />
               </span>
               <span className="text-sm font-semibold text-foreground">
                 Drop your file here, or{" "}
-                <span className="text-primary dark:text-emerald-300">
+                <span className="text-primary dark:text-primary-soft">
                   browse
                 </span>
               </span>
@@ -267,7 +267,7 @@ export function AttendanceImportDialog({
               onClick={() =>
                 register && downloadAttendanceTemplate(register, lookup)
               }
-              className="font-semibold text-primary underline underline-offset-2 disabled:opacity-50 dark:text-emerald-300"
+              className="font-semibold text-primary underline underline-offset-2 disabled:opacity-50 dark:text-primary-soft"
             >
               Download here
             </button>

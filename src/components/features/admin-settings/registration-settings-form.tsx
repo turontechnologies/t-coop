@@ -130,7 +130,7 @@ export function RegistrationSettingsForm() {
     <Card>
       <CardContent className="space-y-6">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
             <UserPlus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex-1">
@@ -241,7 +241,7 @@ export function RegistrationSettingsForm() {
             </div>
             <div className="space-y-1.5">
               <Label>Total they pay</Label>
-              <p className="flex h-9 items-center rounded-lg bg-primary/10 px-3 text-sm font-semibold text-primary dark:text-emerald-300">
+              <p className="flex h-9 items-center rounded-lg bg-primary/10 px-3 text-sm font-semibold text-primary dark:text-primary-soft">
                 {money(total)}
               </p>
             </div>

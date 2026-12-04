@@ -178,7 +178,7 @@ export function CheckoutDialog({
                   className={cn(
                     "relative flex shrink-0 items-center gap-3 px-4 py-3.5 text-left text-sm font-semibold whitespace-nowrap transition-colors sm:w-full sm:border-t sm:border-border sm:px-5 sm:py-4 sm:last:border-b",
                     active
-                      ? "bg-card text-primary dark:text-emerald-300"
+                      ? "bg-card text-primary dark:text-primary-soft"
                       : "text-muted-foreground enabled:hover:bg-muted enabled:hover:text-foreground",
                     locked && "cursor-default opacity-60",
                   )}
@@ -240,7 +240,7 @@ export function CheckoutDialog({
                     transition={{ duration: 0.2, ease: EASE }}
                     className="grid gap-4"
                   >
-                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
                       <current.icon className="size-6" aria-hidden="true" />
                     </div>
                     <p className="text-center text-base font-semibold text-foreground">

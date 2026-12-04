@@ -139,7 +139,7 @@ export function ShortCodeField({
           {status.kind === "checking" ? (
             <Loader2 className="size-4 animate-spin text-muted-foreground" />
           ) : status.kind === "free" && !serverError ? (
-            <Check className="size-4 text-primary dark:text-emerald-300" />
+            <Check className="size-4 text-primary dark:text-primary-soft" />
           ) : null}
         </span>
       </div>

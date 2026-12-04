@@ -252,7 +252,7 @@ function RulesForm({
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                       {index + 1}
                     </span>
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-emerald-300">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-primary-soft">
                       {getInitials(nameOf(seat.memberId))}
                     </span>
                     <div className="min-w-40 flex-1">

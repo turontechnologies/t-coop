@@ -108,7 +108,7 @@ export function LoanStatusCards({
       value: formatMoney(owed, currency),
       sub: `On ${plural(running.length, "running loan")}`,
       icon: Landmark,
-      tone: "bg-primary/10 text-primary dark:text-emerald-300",
+      tone: "bg-primary/10 text-primary dark:text-primary-soft",
     },
     {
       slice: "repaid",

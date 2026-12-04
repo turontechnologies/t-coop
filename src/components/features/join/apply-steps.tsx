@@ -209,7 +209,7 @@ export function AboutYouStep({
               className={cn(
                 "h-9 rounded-lg border text-sm font-medium transition",
                 form.gender === option
-                  ? "border-primary bg-primary/10 text-primary dark:text-emerald-300"
+                  ? "border-primary bg-primary/10 text-primary dark:text-primary-soft"
                   : "border-input text-foreground hover:bg-muted",
               )}
             >
@@ -709,7 +709,7 @@ export function GuarantorsStep({
                 key={`${g.memberId ?? g.phone}-${index}`}
                 className="flex items-center gap-3 rounded-2xl bg-card p-3 ring-1 ring-border/70"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
                   <UserRound className="size-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -912,7 +912,7 @@ export function KinAndBankStep({
             Checking the account name…
           </p>
         ) : form.accountName ? (
-          <p className="flex items-center gap-2 rounded-xl bg-primary/10 px-3 py-2 text-sm text-primary dark:text-emerald-300">
+          <p className="flex items-center gap-2 rounded-xl bg-primary/10 px-3 py-2 text-sm text-primary dark:text-primary-soft">
             <CheckCircle2 className="size-4" aria-hidden="true" />
             Account name:{" "}
             <span className="font-semibold">{form.accountName}</span>

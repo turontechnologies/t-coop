@@ -510,7 +510,7 @@ function RegisterBody({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: EASE }}
-              className="flex flex-wrap items-center gap-1.5 rounded-xl bg-primary/10 py-2 pr-2 pl-4 text-primary dark:text-emerald-300"
+              className="flex flex-wrap items-center gap-1.5 rounded-xl bg-primary/10 py-2 pr-2 pl-4 text-primary dark:text-primary-soft"
             >
               <span className="mr-auto text-sm font-semibold">
                 {selected.size} selected
@@ -792,7 +792,7 @@ function SaidChip({ entry }: { entry: MeetingAttendanceEntry }) {
         entry.response === "NotAttending"
           ? "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
           : entry.response
-            ? "bg-primary/10 text-primary dark:text-emerald-300"
+            ? "bg-primary/10 text-primary dark:text-primary-soft"
             : "bg-muted text-muted-foreground",
       )}
     >
@@ -842,7 +842,7 @@ function AttendeeRow({
 
       <td className={cn("px-4 py-3 align-middle", !canMark && "pl-5")}>
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-emerald-300">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-primary-soft">
             {getInitials(entry.memberName)}
           </span>
           <div className="grid min-w-0 gap-1">

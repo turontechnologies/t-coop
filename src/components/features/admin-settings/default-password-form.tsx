@@ -83,7 +83,7 @@ export function DefaultPasswordForm({
     <Card>
       <CardContent className="space-y-4">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
             <KeyRound className="size-5" aria-hidden="true" />
           </span>
           <div>

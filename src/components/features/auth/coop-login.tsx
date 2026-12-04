@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { rememberCoopLoginPage } from "@/lib/login-page";
 import { useQuery } from "@tanstack/react-query";
 import { Building2 } from "lucide-react";
 
@@ -20,6 +22,11 @@ export function CoopLogin({ code }: { code: string }) {
     retry: false,
   });
   useBrandColor(coop?.brandColor);
+  // Logging out later brings this person back here, not to the main login page.
+  const linkCode = coop ? coop.shortCode || coop.id : null;
+  useEffect(() => {
+    if (linkCode) rememberCoopLoginPage(linkCode);
+  }, [linkCode]);
 
   if (isLoading) {
     return <div className="h-96 animate-pulse rounded-2xl bg-muted" />;

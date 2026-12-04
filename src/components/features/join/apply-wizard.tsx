@@ -111,7 +111,7 @@ export function ApplyWizard({ coopId }: { coopId: string }) {
         Rules and what you need
       </Link>
       <div>
-        <p className="text-xs font-semibold tracking-wide text-primary uppercase dark:text-emerald-300">
+        <p className="text-xs font-semibold tracking-wide text-primary uppercase dark:text-primary-soft">
           Joining {coop.name}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -366,7 +366,7 @@ function EmailStep({
             </button>
             <button
               type="button"
-              className="font-medium text-primary disabled:text-muted-foreground dark:text-emerald-300"
+              className="font-medium text-primary disabled:text-muted-foreground dark:text-primary-soft"
               disabled={resendIn > 0 || busy}
               onClick={sendCode}
             >
@@ -777,7 +777,7 @@ function ReviewAndPay({
             </dd>
             <button
               type="button"
-              className="shrink-0 text-xs font-medium text-primary dark:text-emerald-300"
+              className="shrink-0 text-xs font-medium text-primary dark:text-primary-soft"
               onClick={() => goTo(row.step)}
             >
               Change
@@ -850,7 +850,7 @@ function SentScreen({
   const decided = app.status === "Approved" || app.status === "Rejected";
   return (
     <section className="mx-auto max-w-xl space-y-6 rounded-3xl bg-card p-6 text-center shadow-card ring-1 ring-border/70 sm:p-8">
-      <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+      <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
         {decided ? (
           <CheckCircle2 className="size-7" aria-hidden="true" />
         ) : (

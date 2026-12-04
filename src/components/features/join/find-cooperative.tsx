@@ -90,7 +90,7 @@ export function FindCooperative() {
                   className="size-12 shrink-0 rounded-xl bg-muted object-cover"
                 />
               ) : (
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-emerald-300">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:text-primary-soft">
                   <Building2 className="size-5" aria-hidden="true" />
                 </span>
               )}
@@ -114,7 +114,7 @@ export function FindCooperative() {
 
       <Link
         href="/join/status"
-        className="mx-auto flex max-w-xl items-center justify-center gap-2 text-sm font-medium text-primary hover:underline dark:text-emerald-300"
+        className="mx-auto flex max-w-xl items-center justify-center gap-2 text-sm font-medium text-primary hover:underline dark:text-primary-soft"
       >
         <SearchCheck className="size-4" aria-hidden="true" />
         Already applied? Check your application

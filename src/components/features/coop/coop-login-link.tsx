@@ -56,7 +56,7 @@ export function CoopLoginLinkCard({ coop }: { coop: CooperativeSummary }) {
     <Card>
       <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
             <Link2 className="size-5" aria-hidden="true" />
           </span>
           <div className="min-w-0 space-y-1">

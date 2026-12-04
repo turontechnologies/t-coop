@@ -488,7 +488,7 @@ export function ApproveLoanDialog({
           {approvals.finalStep ? (
             <p className="flex items-start gap-2 rounded-xl bg-primary/10 px-3.5 py-3 text-sm text-foreground">
               <BadgeCheck
-                className="mt-0.5 size-4 shrink-0 text-primary dark:text-emerald-300"
+                className="mt-0.5 size-4 shrink-0 text-primary dark:text-primary-soft"
                 aria-hidden="true"
               />
               You&apos;re the last approver. These become the approved terms,
@@ -574,7 +574,7 @@ export function LoanOfferCard({
           <div>
             <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
               <BadgeCheck
-                className="size-5 text-primary dark:text-emerald-300"
+                className="size-5 text-primary dark:text-primary-soft"
                 aria-hidden="true"
               />
               Your loan was approved
@@ -1135,7 +1135,7 @@ export function DisburseLoanDialog({
         {method === "Transfer" ? (
           <p className="flex items-start gap-2.5 rounded-xl border border-primary/25 bg-primary/5 px-3.5 py-3 text-sm text-foreground">
             <Landmark
-              className="mt-0.5 size-4 shrink-0 text-primary dark:text-emerald-300"
+              className="mt-0.5 size-4 shrink-0 text-primary dark:text-primary-soft"
               aria-hidden="true"
             />
             <span>
@@ -1166,7 +1166,7 @@ export function DisburseLoanDialog({
                     className="max-h-40 rounded-xl border border-border"
                   />
                 ) : null}
-                <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 py-1.5 pr-1.5 pl-3 text-sm font-semibold text-primary dark:text-emerald-300">
+                <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-primary/10 py-1.5 pr-1.5 pl-3 text-sm font-semibold text-primary dark:text-primary-soft">
                   <Paperclip className="size-3.5" aria-hidden="true" />
                   <span className="truncate">{cheque.name}</span>
                   <button
@@ -1200,7 +1200,7 @@ export function DisburseLoanDialog({
                   className="sr-only"
                   onChange={(e) => takeCheque(e.target.files?.[0])}
                 />
-                <span className="flex size-11 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-emerald-300">
+                <span className="flex size-11 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-primary-soft">
                   <Upload className="size-5" aria-hidden="true" />
                 </span>
                 <span className="text-sm font-semibold text-foreground">
@@ -1211,7 +1211,7 @@ export function DisburseLoanDialog({
                       ? "cash receipt"
                       : "transfer receipt"}
                   , or{" "}
-                  <span className="text-primary dark:text-emerald-300">
+                  <span className="text-primary dark:text-primary-soft">
                     browse
                   </span>
                 </span>

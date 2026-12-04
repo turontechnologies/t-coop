@@ -285,7 +285,7 @@ export function BulkUploadDialog<TRow, TLine extends { row: number }>({
                     event.target.value = "";
                   }}
                 />
-                <span className="flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-emerald-300">
+                <span className="flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-card dark:text-primary-soft">
                   {step.kind === "checking" ? (
                     <Loader2
                       className="size-5 animate-spin"

@@ -176,7 +176,7 @@ export function MemberLoansView({
                 <button
                   type="button"
                   onClick={() => setSlice(null)}
-                  className="ml-2 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary hover:bg-primary/15 dark:text-emerald-300"
+                  className="ml-2 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary hover:bg-primary/15 dark:text-primary-soft"
                 >
                   {LOAN_SLICE_LABELS[slice]} · Clear
                 </button>

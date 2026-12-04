@@ -33,7 +33,7 @@ const LOOK = {
   Approved: {
     icon: CheckCircle2,
     label: "Approved",
-    tone: "bg-primary/10 text-primary dark:text-emerald-300",
+    tone: "bg-primary/10 text-primary dark:text-primary-soft",
   },
   Rejected: {
     icon: XCircle,

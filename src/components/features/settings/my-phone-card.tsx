@@ -66,7 +66,7 @@ export function MyPhoneCard() {
       ) : phone ? (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-4">
           <Smartphone
-            className="size-5 text-primary dark:text-emerald-300"
+            className="size-5 text-primary dark:text-primary-soft"
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">

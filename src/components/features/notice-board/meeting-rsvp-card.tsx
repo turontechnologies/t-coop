@@ -66,7 +66,7 @@ function ChoiceButton({
       className={cn(
         "inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60",
         pressed
-          ? "border-primary/50 bg-primary/10 text-primary shadow-card dark:text-emerald-300"
+          ? "border-primary/50 bg-primary/10 text-primary shadow-card dark:text-primary-soft"
           : "border-border bg-card text-foreground hover:border-foreground/20 hover:bg-muted/60",
       )}
     >
@@ -103,7 +103,7 @@ export function MeetingRsvpCard({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground">
             <CalendarCheck
-              className="size-5 text-primary dark:text-emerald-300"
+              className="size-5 text-primary dark:text-primary-soft"
               aria-hidden="true"
             />
             Will you attend?

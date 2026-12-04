@@ -861,7 +861,7 @@ function DateBlock({ date }: { date: string | null }) {
     <span className="inline-grid w-[60px] justify-items-center rounded-xl border border-border bg-card py-1.5 leading-tight">
       {day ? (
         <>
-          <span className="text-xs font-bold tracking-wide text-primary uppercase dark:text-emerald-300">
+          <span className="text-xs font-bold tracking-wide text-primary uppercase dark:text-primary-soft">
             {day.toLocaleString("en-US", { month: "short" })}
           </span>
           <span className="text-xl font-bold text-foreground">
@@ -880,7 +880,7 @@ function DateBlock({ date }: { date: string | null }) {
 
 function Avatar({ name }: { name: string }) {
   return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-emerald-300">
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary dark:text-primary-soft">
       {getInitials(name)}
     </span>
   );

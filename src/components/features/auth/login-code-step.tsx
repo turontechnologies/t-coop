@@ -70,7 +70,7 @@ export function LoginCodeStep({
       }}
     >
       <div className="space-y-2 text-center">
-        <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+        <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
           <MailCheck className="size-5" aria-hidden="true" />
         </span>
         <p className="font-semibold text-foreground">Check your email</p>

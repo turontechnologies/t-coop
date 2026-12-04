@@ -241,7 +241,7 @@ export function GuarantorMultiSelect({
                         "flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold",
                         checked
                           ? "bg-primary text-primary-foreground"
-                          : "bg-primary/10 text-primary dark:text-emerald-300",
+                          : "bg-primary/10 text-primary dark:text-primary-soft",
                       )}
                       aria-hidden="true"
                     >
@@ -261,7 +261,7 @@ export function GuarantorMultiSelect({
                       </span>
                     </span>
                     {checked ? (
-                      <span className="text-[11px] font-semibold text-primary dark:text-emerald-300">
+                      <span className="text-[11px] font-semibold text-primary dark:text-primary-soft">
                         Picked
                       </span>
                     ) : null}
@@ -291,7 +291,7 @@ export function GuarantorMultiSelect({
               className="inline-flex items-center gap-1.5 rounded-full bg-accent py-1 pr-1.5 pl-1 text-xs font-medium text-foreground"
             >
               <span
-                className="flex size-5 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary dark:text-emerald-300"
+                className="flex size-5 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary dark:text-primary-soft"
                 aria-hidden="true"
               >
                 {initialsOf(option.name)}

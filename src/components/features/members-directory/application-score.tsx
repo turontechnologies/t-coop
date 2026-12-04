@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { ApplicationCheck } from "@/services/membership.service";
 
 const TONE = {
-  high: "text-primary dark:text-emerald-300",
+  high: "text-primary dark:text-primary-soft",
   medium: "text-amber-600 dark:text-amber-300",
   low: "text-destructive",
 } as const;
@@ -84,7 +84,7 @@ export function ScorePill({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
         level === "high"
-          ? "bg-primary/10 text-primary dark:text-emerald-300"
+          ? "bg-primary/10 text-primary dark:text-primary-soft"
           : level === "medium"
             ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
             : "bg-destructive/10 text-destructive",
@@ -99,7 +99,7 @@ export function ScorePill({
 const CHECK_LOOK = {
   pass: {
     icon: CheckCircle2,
-    tone: "text-primary dark:text-emerald-300",
+    tone: "text-primary dark:text-primary-soft",
     word: "Passed",
   },
   warn: {

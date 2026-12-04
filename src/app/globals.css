@@ -38,6 +38,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* The main colour as readable text on dark backgrounds (dark mode). */
+  --color-primary-soft: var(--primary-soft);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
   --color-popover-foreground: var(--popover-foreground);
@@ -65,6 +67,7 @@
   --popover-foreground: #0f1f1a;
   --primary: #00543d;
   --primary-foreground: #ffffff;
+  --primary-soft: #6ee7b7;
   --brand: #00543d;
   --brand-foreground: #ffffff;
   --secondary: #eef2f0;

@@ -59,7 +59,7 @@ export function ChooseLoanTypeDialog({
                       "flex w-full items-center gap-3 rounded-xl border border-border p-4 text-left transition-colors hover:border-primary/50 hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                     )}
                   >
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-emerald-300">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary dark:text-primary-soft">
                       <Landmark className="size-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
