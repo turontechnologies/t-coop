@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { Building2, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { PoweredByTuron } from "@/components/brand/powered-by-turon";
+import { useCoopPage } from "@/hooks/use-coop-page";
 
 const HIGHLIGHTS = [
   {
@@ -23,6 +25,8 @@ const HIGHLIGHTS = [
 ];
 
 export function AuthBrandPanel() {
+  // On a co-op's own login page, its logo and name take the T-Cooperative logo's place.
+  const coop = useCoopPage();
   return (
     <div className="relative hidden h-full flex-col justify-between overflow-hidden [background:var(--coop-brand,linear-gradient(160deg,#00654A_0%,#00543D_45%,#003224_100%))] px-12 py-12 text-white lg:flex">
       <BackgroundDecoration />
@@ -33,7 +37,11 @@ export function AuthBrandPanel() {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="relative"
       >
-        <Logo priority className="h-9 w-auto" />
+        {coop ? (
+          <CoopMark coop={coop} />
+        ) : (
+          <Logo priority className="h-9 w-auto" />
+        )}
       </motion.div>
 
       <motion.div
@@ -81,14 +89,68 @@ export function AuthBrandPanel() {
         </ul>
       </motion.div>
 
-      <motion.p
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.5 }}
-        className="relative text-sm text-white/50"
+        className="relative text-sm text-white/60"
       >
-        © {new Date().getFullYear()} T-Cooperative. All rights reserved.
-      </motion.p>
+        {coop ? (
+          <PoweredByTuron />
+        ) : (
+          <p>
+            © {new Date().getFullYear()} T-Cooperative. All rights reserved.
+          </p>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+/** The co-op's own logo and name, in place of the T-Cooperative logo. */
+export function CoopMark({
+  coop,
+  compact,
+}: {
+  coop: { name: string; logoUrl: string | null };
+  compact?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      {coop.logoUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element -- arbitrary Cloudinary URL
+        <img
+          src={coop.logoUrl}
+          alt=""
+          className={
+            compact
+              ? "size-8 rounded-lg bg-white object-cover"
+              : "size-11 rounded-xl bg-white object-cover ring-1 ring-white/20"
+          }
+        />
+      ) : (
+        <span
+          className={
+            compact
+              ? "flex size-8 items-center justify-center rounded-lg bg-white/15"
+              : "flex size-11 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20"
+          }
+        >
+          <Building2
+            className={compact ? "size-4" : "size-5"}
+            aria-hidden="true"
+          />
+        </span>
+      )}
+      <span
+        className={
+          compact
+            ? "text-sm font-semibold text-white"
+            : "text-lg font-semibold text-white"
+        }
+      >
+        {coop.name}
+      </span>
     </div>
   );
 }

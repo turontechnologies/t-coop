@@ -4,7 +4,12 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { AuthBrandPanel } from "@/components/features/auth/auth-brand-panel";
+import {
+  AuthBrandPanel,
+  CoopMark,
+} from "@/components/features/auth/auth-brand-panel";
+import { PoweredByTuron } from "@/components/brand/powered-by-turon";
+import { useCoopPage } from "@/hooks/use-coop-page";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -13,6 +18,7 @@ interface AuthLayoutProps {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function AuthLayout({ children }: AuthLayoutProps) {
+  const coop = useCoopPage();
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <motion.div
@@ -36,7 +42,11 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
         <div className="relative flex items-center justify-between">
           <div className="rounded-xl bg-sidebar px-3 py-2 shadow-card lg:hidden">
-            <Logo className="h-6 w-auto" />
+            {coop ? (
+              <CoopMark coop={coop} compact />
+            ) : (
+              <Logo className="h-6 w-auto" />
+            )}
           </div>
           <div className="ml-auto">
             <ThemeToggle />
@@ -60,6 +70,10 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           >
             Secured with encrypted sessions and one-time passcodes.
           </motion.p>
+          {coop ? (
+            // On big screens the green panel already says it.
+            <PoweredByTuron className="mt-3 text-xs text-muted-foreground lg:hidden" />
+          ) : null}
         </div>
       </div>
     </div>
