@@ -15,13 +15,14 @@ import { RouteTransition } from "@/components/brand/route-transition";
 import { useResetPassword } from "@/hooks/use-reset-password";
 import { usePasswordResetStore } from "@/store/password-reset.store";
 import { fieldVariants } from "@/lib/animations";
-import { loginPage } from "@/lib/login-page";
+import { loginPage, useLoginPage } from "@/lib/login-page";
 import {
   createNewPasswordSchema,
   type CreateNewPasswordFormValues,
 } from "@/lib/validations/auth.schema";
 
 export function CreateNewPasswordForm() {
+  const backToLogin = useLoginPage();
   const router = useRouter();
   const newPasswordId = useId();
   const confirmPasswordId = useId();
@@ -179,7 +180,7 @@ export function CreateNewPasswordForm() {
         className="text-center text-sm"
       >
         <Link
-          href="/login"
+          href={backToLogin}
           onClick={() => clearResetSession()}
           className="font-medium text-primary underline-offset-4 hover:underline focus-visible:underline"
         >

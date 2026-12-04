@@ -17,12 +17,14 @@ import { useForgotPassword } from "@/hooks/use-forgot-password";
 import { useVerifyOtp } from "@/hooks/use-verify-otp";
 import { usePasswordResetStore } from "@/store/password-reset.store";
 import { fieldVariants } from "@/lib/animations";
+import { useLoginPage } from "@/lib/login-page";
 import {
   verifyOtpSchema,
   type VerifyOtpFormValues,
 } from "@/lib/validations/auth.schema";
 
 export function VerifyOtpForm() {
+  const backToLogin = useLoginPage();
   const otpInputId = useId();
   const router = useRouter();
   const [shakeKey, setShakeKey] = useState(0);
@@ -188,7 +190,7 @@ export function VerifyOtpForm() {
           </button>
         </p>
         <Link
-          href="/login"
+          href={backToLogin}
           onClick={() => clearResetSession()}
           className="font-medium text-primary underline-offset-4 hover:underline focus-visible:underline"
         >

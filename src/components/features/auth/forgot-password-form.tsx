@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useForgotPassword } from "@/hooks/use-forgot-password";
 import { fieldVariants } from "@/lib/animations";
+import { useLoginPage } from "@/lib/login-page";
 import {
   forgotPasswordSchema,
   type ForgotPasswordFormValues,
@@ -22,6 +23,7 @@ interface ForgotPasswordFormProps {
 }
 
 export function ForgotPasswordForm({ onSent }: ForgotPasswordFormProps) {
+  const backToLogin = useLoginPage();
   const emailInputId = useId();
   const forgotPassword = useForgotPassword();
 
@@ -148,7 +150,7 @@ export function ForgotPasswordForm({ onSent }: ForgotPasswordFormProps) {
         className="text-center text-sm"
       >
         <Link
-          href="/login"
+          href={backToLogin}
           className="font-medium text-primary underline-offset-4 hover:underline focus-visible:underline"
         >
           Return to login
